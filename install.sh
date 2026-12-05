@@ -5,8 +5,8 @@
 # bg-settings.json y solo se cargan en las sesiones que lanza el despachador.
 set -euo pipefail
 KIT="$(cd "$(dirname "$0")" && pwd)"
-for f in agents/tech-lead.md agents/backend-dev.md agents/frontend-dev.md agents/qa.md agents/reviewer.md agents/quality.md agents/designer.md agents/asistente.md \
-         skills/feature skills/run-issue skills/onboard-repo skills/frontend-design skills/emil-design-eng skills/animate skills/animation-performance skills/break-ui skills/vercel-react-best-practices skills/modern-web-guidance hooks/guard.sh hooks/require-green.sh hooks/handoff-only.sh hooks/no-big-images.sh agent-company; do
+for f in agents/tech-lead.md agents/backend-dev.md agents/frontend-dev.md agents/qa.md agents/reviewer.md agents/quality.md agents/designer.md agents/asistente.md agents/investigador.md \
+         skills/feature skills/run-issue skills/onboard-repo skills/investigar skills/frontend-design skills/emil-design-eng skills/animate skills/animation-performance skills/break-ui skills/vercel-react-best-practices skills/modern-web-guidance hooks/guard.sh hooks/require-green.sh hooks/handoff-only.sh hooks/no-big-images.sh agent-company; do
   dst="$HOME/.claude/$f"
   mkdir -p "$(dirname "$dst")"
   if [ -e "$dst" ] && [ ! -L "$dst" ]; then echo "ya existe y no es un enlace, lo salto: $dst"; continue; fi
