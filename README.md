@@ -49,10 +49,11 @@ flowchart TD
 
 ```
 install.sh                               enlaces simbólicos en ~/.claude (+ launchd con --with-launchd)
-home/.claude/agents/                     tech-lead (Opus), backend-dev, frontend-dev, qa, reviewer, designer, quality (Sonnet)
+home/.claude/agents/                     tech-lead (Opus), backend-dev, frontend-dev, qa, reviewer, designer, quality, investigador (Sonnet)
 home/.claude/skills/feature/             /feature [owner/repo] <desc> → issue + despacho inmediato
 home/.claude/skills/run-issue/           /run-issue <n> → pipeline completo (lo usa el despachador)
 home/.claude/skills/onboard-repo/        /onboard-repo → CLAUDE.md + .claude/verify.sh vía PR
+home/.claude/skills/investigar/          /investigar <tema> [quick|standard|deep] → deep research (agente investigador) → ~/Developer/investigaciones + puntero en el segundo cerebro
 home/.claude/skills/frontend-design/     skill oficial de Anthropic (Apache 2.0)
 home/.claude/skills/modern-web-guidance/ Google Chrome (Apache 2.0), copia fija; ver ORIGEN
 home/.claude/skills/{emil-design-eng,animate,animation-performance,break-ui}/  Emil Kowalski (MIT), copia fija; ver ORIGEN
