@@ -58,6 +58,7 @@
   },
   "enabledPlugins": {
     "power-automate@power-platform-skills": false,
-    "canvas-apps@power-platform-skills": false
+    "canvas-apps@power-platform-skills": false,
+    "telegram@claude-plugins-official": false
   }
 }
