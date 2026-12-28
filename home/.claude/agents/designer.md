@@ -40,7 +40,8 @@ Handoff: rutas escritas, referencias usadas y principio tomado de cada una, la f
 2. Genera las capturas con el comando del repo (línea `Capturas:` del `CLAUDE.md`, o `npm run capturas` en el frontend). Si no existe → `fail` pidiendo al dev que lo cree.
 3. Abre **como máximo 6 capturas**, redimensionadas: solo las vistas que cambia el diff, a 390 y 1440 px. Nada de scripts de Playwright propios.
 4. Puntúa cada vista con la rúbrica (si existe) y busca elementos de la blacklist.
-5. Deja el worktree como estaba (`git status` limpio salvo `docs/capturas`).
+5. Si el spec tiene Top tasks, comprueba en las capturas que cada una está a ≤ 2 acciones desde el inicio; si no, hallazgo `high`.
+6. Deja el worktree como estaba (`git status` limpio salvo `docs/capturas`).
 
 Severidad: `high` = roto, ilegible, desbordado, texto cortado, acción principal confusa, lo que pide la issue no se ve resuelto o un elemento de la blacklist. Gusto estético y pulido → `medium`/`low`: van al PR para el dueño, no bloquean.
 Escribe este JSON en tu handoff (la ruta `handoff/<n>-<agente>.md` te la da el orquestador) y responde solo con la ruta y ≤ 5 líneas; la 1ª: veredicto y nº de `high`:
