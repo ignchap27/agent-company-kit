@@ -19,7 +19,7 @@ log() { echo "$(date '+%F %T') $*"; }
 # ponytail: una sesión haiku por aviso; vale porque solo avisa de feature terminado o bloqueos.
 notify() {
   osascript -e "display notification \"$1\" with title \"Agentes\"" 2>/dev/null
-  (cd "$2" && claude --bg --model haiku --name aviso \
+  (cd "$2" && claude --bg --model haiku --name aviso --settings "$STATE/bg-settings.json" \
     "Envía al dueño una notificación push al móvil con la herramienta PushNotification (cárgala con ToolSearch) con este texto exacto y termina: $1") >/dev/null 2>&1
 }
 
