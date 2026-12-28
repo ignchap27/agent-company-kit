@@ -13,7 +13,7 @@ trap 'rmdir "$STATE/.lock"' EXIT
 [ -e "$STATE/STOP" ] && exit 0
 
 me=$(gh api user -q .login) || exit 1
-owners="${AGENT_OWNERS:-$me}"                 # añade orgs: AGENT_OWNERS="yo mi-org"
+owners="${AGENT_OWNERS:-$me jn-codelabs}"                 # añade orgs: AGENT_OWNERS="yo mi-org"
 log() { echo "$(date '+%F %T') $*"; }
 # Aviso en el Mac y en el móvil. El push sale de una sesión mínima (con Remote Control) en un repo con trust.
 # ponytail: una sesión haiku por aviso; vale porque solo avisa de feature terminado o bloqueos.
@@ -29,6 +29,7 @@ for wt in "$ROOT"/*/.claude/worktrees/issue-*; do
   repo_dir=${wt%/.claude/worktrees/*}; branch=$(git -C "$wt" branch --show-current)
   state=$(cd "$repo_dir" && gh pr view "$branch" --json state -q .state 2>/dev/null)
   if [ "$state" = MERGED ] || [ "$state" = CLOSED ]; then
+    (cd "$wt" && docker compose down -v --remove-orphans >/dev/null 2>&1)   # baja db/backend de la issue
     git -C "$repo_dir" worktree remove --force "$wt" && git -C "$repo_dir" branch -D "$branch" >/dev/null
     log "limpio $wt ($state)"
   fi

@@ -21,15 +21,26 @@
       "Bash(~/.claude/agent-company/dispatch.sh)",
       "Bash(~/.claude/agent-company/dispatch.sh *)",
       "Bash(gh search *)",
-      "Bash(~/.claude/agent-company/fetch-images.sh *)"
+      "Bash(~/.claude/agent-company/fetch-images.sh *)",
+      "Agent(frontend-dev)",
+      "Agent(backend-dev)",
+      "Agent(designer)",
+      "Agent(qa)",
+      "Agent(quality)",
+      "Agent(reviewer)",
+      "Agent(tech-lead)"
     ],
     "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./.env.production)",
+      "Read(./.env.prod)",
+      "Read(./.env.staging)",
+      "Read(**/.env)",
       "Bash(gh pr merge *)",
       "Bash(gh pr review *)",
       "Bash(git push --force *)",
       "Bash(git push -f *)",
-      "Read(./.env)",
-      "Read(./.env.*)",
       "Read(~/.claude/agent-company/sonar/token)",
       "Read(~/.claude/agent-company/sonar/admin-password)"
     ]
